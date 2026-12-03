@@ -23,6 +23,8 @@ markers = [
 line-length = 100
 target-version = "py312"
 src = ["src", "tests"]
+# Las evidencias son salidas guardadas tal cual: Ruff no debe reformatear el código que citan.
+extend-exclude = ["docs/evidencias"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
