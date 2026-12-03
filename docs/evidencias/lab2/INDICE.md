@@ -5,4 +5,15 @@
 | E1 | Versiones del equipo | [E1_20261203T154125Z.txt](E1_20261203T154125Z.txt) | `9989373` |  |
 | E2 | Push directo a main rechazado por el ruleset | [E2_20261203T154130Z.txt](E2_20261203T154130Z.txt) | `e0157b1` |  |
 | E2b | Ruleset activo en el repositorio | [E2b_20261203T154132Z.txt](E2b_20261203T154132Z.txt) | `9989373` |  |
+| E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261203T154226Z.txt](E3_20261203T154226Z.txt) | `1224923` |  |
+| E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261203T154229Z.txt](E5_20261203T154229Z.txt) | `1224923` |  |
+| E4 | Línea base de SonarQube Cloud en main | [E4_20261203T164834Z.txt](E4_20261203T164834Z.txt) | `48fc520` |  |
+| E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261203T165042Z.txt](E7a_20261203T165042Z.txt) | `a5e9c37` |  |
+| E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261203T165049Z.txt](E7b_20261203T165049Z.txt) | `dfece80` |  |
+| E6 | Suite de caracterización completa en verde | [E6_20261203T165050Z.txt](E6_20261203T165050Z.txt) | `dfece80` |  |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261203T165220Z.txt](E9_20261203T165220Z.txt) | `cb80538` |  |
+| E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261203T165307Z.txt](E10a_20261203T165307Z.txt) | `d608987` |  |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261203T165345Z.txt](E10b_20261203T165345Z.txt) | `d608987` |  |
+| E11a | Prueba de fuego: dos contratos rotos | [E11a_20261203T165427Z.txt](E11a_20261203T165427Z.txt) | `e2827a6` |  |
+| E11b | Tres contratos de arquitectura cumplidos | [E11b_20261203T165431Z.txt](E11b_20261203T165431Z.txt) | `e2827a6` |  |
 | E8 | Revisión de la IA tal cual (respuesta íntegra, instrucción del Paso F.2) | [E8_revision-ia.md](E8_revision-ia.md) | `1dd0b83` | Chat, no PR. Auditoría en [revision-estructural.md](../../revision-estructural.md) |

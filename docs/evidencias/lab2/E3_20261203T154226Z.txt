@@ -1,0 +1,11 @@
+== EVIDENCIA E3 · alumno=E049 · repo=PabloVip/reservasalud · rama=docs/bitacora-sesion-1 · commit=1224923 · hora=2026-12-03T15:42:26Z
+== QUÉ DEMUESTRA: Reserva creada, historial y SMS en Mailpit
+== ORDEN: bash -c curl -s -X POST localhost:18000/citas -H "content-type: application/json" -d "{\"paciente\":\"Paciente Prueba Tres\",\"telefono\":\"600 111 444\",\"especialidad\":\"cardiologia\",\"inicio\":\"2026-12-10T11:00:00\"}"; echo; curl -s localhost:18000/pacientes/600111444/citas; echo; curl -s localhost:18025/api/v1/messages | python3 -m json.tool | grep -E "\"(Address|Snippet)\""
+
+{"id":1,"profesional":"Dra. Lucía Ferrer","especialidad":"cardiologia","inicio":"2026-12-10T11:00:00","fin":"2026-12-10T11:45:00"}
+[{"id":1,"profesional":"Dra. Lucía Ferrer","especialidad":"cardiologia","inicio":"2026-12-10T11:00:00","fin":"2026-12-10T11:45:00","estado":"activa"}]
+                "Address": "avisos@reservasalud.test"
+                    "Address": "600111444@sms.reservasalud.test"
+            "Snippet": "ReservaSalud: cita de cardiologia el 10/12/2026 a las 11:00 con Dra. Luc\u00eda Ferrer. Ref. 1"
+
+== CÓDIGO DE SALIDA: 0
