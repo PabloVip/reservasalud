@@ -16,3 +16,4 @@
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261203T165345Z.txt](E10b_20261203T165345Z.txt) | `d608987` |  |
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261203T165427Z.txt](E11a_20261203T165427Z.txt) | `e2827a6` |  |
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261203T165431Z.txt](E11b_20261203T165431Z.txt) | `e2827a6` |  |
+| E8 | Revisión de la IA tal cual (respuesta íntegra, instrucción del Paso F.2) | [E8_revision-ia.md](E8_revision-ia.md) | `1dd0b83` | Chat, no PR. Auditoría en [revision-estructural.md](../../revision-estructural.md) |
