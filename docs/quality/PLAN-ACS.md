@@ -53,7 +53,7 @@ muestra que falla. Cada requisito sigue GQM (Tema 3, §3.3.3): objetivo → preg
 |---|---|---|---|---|
 | RC-1 | Seguridad · Confidencialidad (Tema 1, §1.6) | 0 vulnerabilidades altas o críticas abiertas más allá del plazo de §8 | Semgrep y Trivy en G1, SonarQube Cloud en G2, alertas de Dependabot | Tratamos datos de salud: la línea base tenía una crítica (SQLi) y una dependencia con CVE altas. No hay margen para tolerar ninguna fuera de plazo. |
 | RC-2 | Mantenibilidad · Modularidad (Tema 1, §1.6) | 0 contratos de arquitectura rotos en `main` | import-linter en G0 y G1 (E11b) | Un solo import revierte la ADR-0001; el umbral solo puede ser 0. |
-| RC-3 | Mantenibilidad · Capacidad para ser probado | Toda regla de negocio de `dominio` y `aplicacion` tiene prueba unitaria que se ejecuta **sin Docker**, y la suite unitaria tarda ≤ 10 ms por prueba de media | `pytest -m "not caracterizacion"` con los contenedores parados (E10b) y `scripts/medir_suites.sh` (E10a) | Línea base: 0 reglas probables sin Docker (la regla de las 24 h no se podía probar). Medido tras la Parte G: 4,2 ms por prueba unitaria frente a 78,5 ms de caracterización; 10 ms deja margen sin permitir que entre la base de datos. |
+| RC-3 | Mantenibilidad · Capacidad para ser probado | Toda regla de negocio de `dominio` y `aplicacion` tiene prueba unitaria que se ejecuta **sin Docker**, y la suite unitaria tarda ≤ 10 ms por prueba de media | `pytest -m "not caracterizacion"` con los contenedores parados (E10b) y `scripts/medir_suites.sh` (E10a) | Línea base: 0 reglas probables sin Docker (la regla de las 24 h no se podía probar). Medido tras la Parte G (E10a, media de 5 ejecuciones): 4,9 ms por prueba unitaria frente a 90,1 ms de caracterización; 10 ms deja margen sin permitir que entre la base de datos. |
 | RC-4 | Mantenibilidad · Modificabilidad | V(G) ≤ 10 en cada función de `src/`, y código nuevo con calificación de mantenibilidad A (ratio de deuda ≤ 5 %) | Ruff C901 (`max-complexity = 10`) en G0 y G1; quality gate «Sonar way» en G2 | Línea base: `reservar` con V(G) = 13 necesitaba 13 casos para sus caminos básicos. 10 es el umbral clásico de McCabe y tras la refactorización el máximo es 8. |
 | RC-5 | Fiabilidad · Disponibilidad | **Borrador (se mide en el Lab 5):** SLO de «Reservar cita»: ≥ 99,5 % de `POST /citas` sin error 5xx en 30 días y p95 de latencia ≤ 500 ms | Métricas de producción y presupuesto de error (§4, Lab 5) | Aún no hay producción observada. El umbral es un punto de partida del Tema 3 que se ajustará con datos reales. |
 
@@ -140,7 +140,7 @@ Inicio (Lab 2): una **pirámide** (Tema 4, §4.2.5 y §4.2.6).
 - **Cima: extremo a extremo**, a partir del Lab 3.
 
 Objetivo de proporción: al menos un 80 % de pruebas unitarias a medida que crezca la suite
-(cálculo de la Parte G: con 400 pruebas, la pirámide al 90 % tarda ~4,7 s frente a ~31 s si todas
+(cálculo de la Parte G con E10a: con 400 pruebas, la pirámide al 90 % tarda ~5,4 s frente a ~36 s si todas
 fueran de integración). Cobertura: ≥ 80 % del código nuevo (G2). Técnicas de diseño: partición de
 equivalencia y valores límite (horario, regla de las 24 h). Mutación, propiedades y contratos: Lab 3.
 
