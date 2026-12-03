@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E049 · repo=PabloVip/reservasalud · rama=main · commit=9989373 · hora=2026-12-03T15:41:32Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/{owner}/{repo}/rulesets
+
+[{"id":28666289,"name":"main protegida","target":"branch","source_type":"Repository","source":"PabloVip/reservasalud","enforcement":"active","node_id":"RRS_lACqUmVwb3NpdG9yec5YWbSdzgG1abE","_links":{"self":{"href":"https://api.github.com/repos/PabloVip/reservasalud/rulesets/28666289"},"html":{"href":"https://github.com/PabloVip/reservasalud/rules/28666289"}},"created_at":"2026-12-03T15:48:01.951+01:00","updated_at":"2026-12-03T15:48:02.016+01:00"}]
+== CÓDIGO DE SALIDA: 0
