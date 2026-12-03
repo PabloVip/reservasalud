@@ -7,4 +7,4 @@ sqlalchemy==2.1.9
 psycopg[binary]==3.3.9
 pydantic==2.14.4
 # Formularios multipart: se añadió para subir justificantes médicos (funcionalidad aplazada).
-python-multipart==0.0.17
+python-multipart==0.0.31
