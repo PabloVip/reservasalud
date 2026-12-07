@@ -1,0 +1,58 @@
+== EVIDENCIA E6 · alumno=E049 · repo=PabloVip/reservasalud · rama=fix/inyeccion-historial · commit=dfece80 · hora=2026-12-03T16:50:50Z
+== QUÉ DEMUESTRA: Suite de caracterización completa en verde
+== ORDEN: pytest -m caracterizacion -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /home/pablovip/reservasalud/.venv/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /home/pablovip/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.9, anyio-4.16.0, cov-7.1.0
+collecting ... collected 41 items
+
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_con_antelacion_devuelve_204_y_envia_sms PASSED [  2%]
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_dos_veces_devuelve_409 PASSED [  4%]
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_cita_inexistente_devuelve_404 PASSED [  7%]
+tests/caracterizacion/test_cancelar_historial.py::test_id_no_numerico_lo_rechaza_fastapi_con_422 PASSED [  9%]
+tests/caracterizacion/test_cancelar_historial.py::test_cita_cancelada_libera_el_hueco PASSED [ 12%]
+tests/caracterizacion/test_cancelar_historial.py::test_historial_ordenado_por_fecha_y_con_estado PASSED [ 14%]
+tests/caracterizacion/test_cancelar_historial.py::test_historial_quita_los_espacios_del_telefono PASSED [ 17%]
+tests/caracterizacion/test_cancelar_historial.py::test_historial_no_normaliza_el_prefijo PASSED [ 19%]
+tests/caracterizacion/test_cancelar_historial.py::test_paciente_sin_citas_recibe_lista_vacia PASSED [ 21%]
+tests/caracterizacion/test_cancelar_historial.py::test_especialidades_con_su_duracion PASSED [ 24%]
+tests/caracterizacion/test_cancelar_historial.py::test_salud PASSED      [ 26%]
+tests/caracterizacion/test_ejemplo_reservar.py::test_reservar_dermatologia_asigna_primer_profesional_y_envia_sms PASSED [ 29%]
+tests/caracterizacion/test_horario.py::test_horario_de_inicio[EP-antes-apertura-06:00] PASSED [ 31%]
+tests/caracterizacion/test_horario.py::test_horario_de_inicio[EP-dentro-10:30] PASSED [ 34%]
+tests/caracterizacion/test_horario.py::test_horario_de_inicio[EP-despues-ultimo-inicio-21:00] PASSED [ 36%]
+tests/caracterizacion/test_horario.py::test_horario_de_inicio[EP-minuto-no-multiplo-10:10] PASSED [ 39%]
+tests/caracterizacion/test_horario.py::test_horario_de_inicio[BVA-07:45] PASSED [ 41%]
+tests/caracterizacion/test_horario.py::test_horario_de_inicio[BVA-08:00] PASSED [ 43%]
+tests/caracterizacion/test_horario.py::test_horario_de_inicio[BVA-08:15] PASSED [ 46%]
+tests/caracterizacion/test_horario.py::test_horario_de_inicio[BVA-19:15] PASSED [ 48%]
+tests/caracterizacion/test_horario.py::test_horario_de_inicio[BVA-19:30] PASSED [ 51%]
+tests/caracterizacion/test_horario.py::test_horario_de_inicio[BVA-19:45] PASSED [ 53%]
+tests/caracterizacion/test_horario.py::test_fin_de_semana_se_rechaza[sabado] PASSED [ 56%]
+tests/caracterizacion/test_horario.py::test_fin_de_semana_se_rechaza[domingo] PASSED [ 58%]
+tests/caracterizacion/test_horario.py::test_segundos_distintos_de_cero_se_rechazan PASSED [ 60%]
+tests/caracterizacion/test_horario.py::test_cardiologia_a_las_19_30_termina_a_las_20_15_y_se_acepta PASSED [ 63%]
+tests/caracterizacion/test_reservar.py::test_cardiologia_dura_45_minutos PASSED [ 65%]
+tests/caracterizacion/test_reservar.py::test_otras_especialidades_duran_30_minutos PASSED [ 68%]
+tests/caracterizacion/test_reservar.py::test_hora_ocupada_asigna_el_siguiente_profesional_en_orden PASSED [ 70%]
+tests/caracterizacion/test_reservar.py::test_todos_ocupados_devuelve_409_sin_enviar_sms PASSED [ 73%]
+tests/caracterizacion/test_reservar.py::test_telefono_con_espacios_se_normaliza PASSED [ 75%]
+tests/caracterizacion/test_reservar.py::test_texto_exacto_del_sms_de_confirmacion PASSED [ 78%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[especialidad-desconocida] PASSED [ 80%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[paciente-vacio] PASSED [ 82%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[telefono-corto] PASSED [ 85%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[telefono-con-guiones] PASSED [ 87%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[fecha-ilegible] PASSED [ 90%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[fecha-pasada] PASSED [ 92%]
+tests/caracterizacion/test_reservar.py::test_con_dos_errores_gana_la_primera_validacion PASSED [ 95%]
+tests/caracterizacion/test_reservar.py::test_cardiologia_10_00_y_10_15_van_a_la_misma_profesional_aunque_se_solapan PASSED [ 97%]
+tests/caracterizacion/test_seguridad.py::test_historial_no_es_vulnerable_a_inyeccion_sql PASSED [100%]
+
+============================== 41 passed in 4.22s ==============================
+
+== CÓDIGO DE SALIDA: 0
