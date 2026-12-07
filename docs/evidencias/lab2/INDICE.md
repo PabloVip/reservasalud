@@ -17,3 +17,4 @@
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261203T165427Z.txt](E11a_20261203T165427Z.txt) | `e2827a6` |  |
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261203T165431Z.txt](E11b_20261203T165431Z.txt) | `e2827a6` |  |
 | E8 | Revisión de la IA tal cual (respuesta íntegra, instrucción del Paso F.2) | [E8_revision-ia.md](E8_revision-ia.md) | `1dd0b83` | Chat, no PR. Auditoría en [revision-estructural.md](../../revision-estructural.md) |
+| R5 | Condición de carrera: 10 reservas simultáneas al mismo hueco de dermatología (2 profesionales) | [R5_20261207T092206Z.txt](R5_20261207T092206Z.txt) | `33cfdf1` |  |
