@@ -247,6 +247,17 @@ Las tablas están en [`docs/revision-estructural.md`](revision-estructural.md):
   condición de carrera y la falta de control de acceso, que yo no había visto. No vio el
   apilamiento de sentencias con tabulador, que es lo que hace crítica la inyección.
 
+### Parte F · Mi revisión al repositorio del compañero (F.4)
+Reviso el repositorio de `pablohoyoss` (`pablohoyoss/reservasalud`), con Conventional Comments:
+
+| PR | Etiqueta | Comentario | Respuesta |
+|---|---|---|---|
+| #10 (plan de ACS) | `question:` | [El umbral «V(G) ≤ 5 por función nueva» de G0 no se puede medir con Ruff C901, que comprueba todas las funciones del archivo: `reservar` (V(G) = 13) haría fallar G0 sin haberla tocado](https://github.com/pablohoyoss/reservasalud/pull/10#discussion_r4798248875) | Me dio la razón y lo resolvió al eliminar `servicio_citas.py` en la Parte G |
+| #13 (caracterización) | `question:` | [`dia_laborable()` usa `datetime.now()`, igual que la regla de las 24 h: ¿pasarán estas pruebas a `RelojFijo`?](https://github.com/pablohoyoss/reservasalud/pull/13#issuecomment-7409540711) | No: la caracterización se queda con el reloj real y las unitarias usan `RelojFijo` |
+| #24 (gates G0–G2) | `suggestion:` | [Trivy solo analiza `requirements.txt`, pero el CI también instala `requirements-dev.txt`](https://github.com/pablohoyoss/reservasalud/pull/24#pullrequestreview-6202578436) | Lo apuntó en su Issue #26 para un PR aparte |
+
+Además aprobé sus PR [#24](https://github.com/pablohoyoss/reservasalud/pull/24#pullrequestreview-6202578436) y [#29](https://github.com/pablohoyoss/reservasalud/pull/29#pullrequestreview-6202708188) (cierre del plan) explicando qué comprobé.
+
 ### Parte D · La revisión del PR del plan
 - Irene, entonces mi revisora asignada, aprobó el PR #15 sin etiqueta de Conventional Comments.
 - `pablohoyoss`, que después pasó a ser mi revisor (Parte J), dejó un `question (non-blocking):`

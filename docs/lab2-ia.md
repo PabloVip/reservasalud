@@ -16,7 +16,8 @@ Lo que decidí o hice yo:
 - Elegí al revisor (primero Irene y después `pablohoyoss`).
 - Guardé yo el token de SonarQube como secreto.
 - Decidí crear esta declaración.
-- Hago la revisión del repositorio de mi compañera (F.4) y el control de autoría.
+- Respondo del control de autoría. Mi revisión al repositorio de `pablohoyoss` (F.4) está
+  enlazada en la bitácora.
 
 Las revisiones de los PR son de mis revisores. Todo dato de las pruebas, las evidencias y las
 consultas es ficticio.
