@@ -1,0 +1,17 @@
+== EVIDENCIA E14d · alumno=E049 · repo=PabloVip/reservasalud · rama=test/fuego-g2-cobertura · commit=58c5cd9 · hora=2026-12-13T18:09:56Z
+== QUÉ DEMUESTRA: G2: Sonar way falla por cobertura del código nuevo por debajo del 80 %
+== ORDEN: bash -c gh run view 49144817767 --log-failed | grep 'QUALITY GATE'; curl -s 'https://sonarcloud.io/api/qualitygates/project_status?projectKey=PabloVip_reservasalud&pullRequest=30' | python3 -m json.tool | grep -B1 -A4 new_coverage; gh pr checks
+
+G2 · SonarQube Cloud (Sonar way)	Analizar y esperar el veredicto del quality gate	2026-12-13T18:09:18.1967935Z 18:09:18.196 ERROR QUALITY GATE STATUS: FAILED - View details on https://sonarcloud.io/dashboard?id=PabloVip_reservasalud&pullRequest=30
+                "status": "ERROR",
+                "metricKey": "new_coverage",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "80",
+                "actualValue": "3.7"
+G2 · SonarQube Cloud (Sonar way)	fail	47s	https://github.com/PabloVip/reservasalud/actions/runs/49144817767/job/151178128256	
+G1 · Build, estilo, arquitectura y pruebas	pass	38s	https://github.com/PabloVip/reservasalud/actions/runs/49144817767/job/151177897623	
+G1 · SAST (Semgrep)	pass	26s	https://github.com/PabloVip/reservasalud/actions/runs/49144817767/job/151177897685	
+G1 · SCA (Trivy)	pass	37s	https://github.com/PabloVip/reservasalud/actions/runs/49144817767/job/151177897373	
+
+== CÓDIGO DE SALIDA: 1
