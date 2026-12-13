@@ -75,3 +75,31 @@ def comprobar_cancelable(cita: Cita, ahora: datetime) -> None:
         raise OperacionNoPermitida("La cita ya ha pasado")
     if cita.inicio - ahora < ANTELACION_CANCELAR:
         raise OperacionNoPermitida("Solo se puede cancelar con 24 horas de antelación")
+
+
+def resumen_de_agenda(citas: list[Cita]) -> dict[str, dict[str, int]]:
+    """Cuenta, por especialidad, las citas activas y canceladas y los minutos reservados.
+
+    Prueba de fuego de G2: función nueva SIN ninguna prueba que la ejecute.
+    """
+    resumen: dict[str, dict[str, int]] = {}
+    for cita in citas:
+        fila = resumen.setdefault(
+            cita.especialidad,
+            {"activas": 0, "canceladas": 0, "minutos": 0, "primera_hora": 24, "ultima_hora": 0},
+        )
+        if cita.estado == "cancelada":
+            fila["canceladas"] += 1
+            continue
+        fila["activas"] += 1
+        minutos = int((cita.fin - cita.inicio).total_seconds() // 60)
+        fila["minutos"] += minutos
+        fila["primera_hora"] = min(fila["primera_hora"], cita.inicio.hour)
+        fila["ultima_hora"] = max(fila["ultima_hora"], cita.fin.hour)
+    for especialidad, fila in resumen.items():
+        if fila["activas"] == 0:
+            fila["primera_hora"] = 0
+        total = fila["activas"] + fila["canceladas"]
+        fila["porcentaje_canceladas"] = round(100 * fila["canceladas"] / total) if total else 0
+        resumen[especialidad] = fila
+    return resumen
