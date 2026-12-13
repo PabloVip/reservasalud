@@ -248,11 +248,11 @@ Las tablas están en [`docs/revision-estructural.md`](revision-estructural.md):
   apilamiento de sentencias con tabulador, que es lo que hace crítica la inyección.
 
 ### Parte D · La revisión del PR del plan
-- Irene (revisora asignada) aprobó el PR #15. Su aprobación no lleva etiqueta de Conventional
-  Comments, así que le he pedido un comentario con etiqueta antes de fusionar.
-- Otro compañero dejó un `question (non-blocking):` sobre el riesgo R5 (condición de carrera):
+- Irene, entonces mi revisora asignada, aprobó el PR #15 sin etiqueta de Conventional Comments.
+- `pablohoyoss`, que después pasó a ser mi revisor (Parte J), dejó un `question (non-blocking):`
+  sobre el riesgo R5 (condición de carrera):
   ¿cómo lo reproduje? Respondí en el PR con la reproducción: 10 reservas simultáneas al mismo
-  hueco de dermatología, que tiene 2 profesionales.
+  hueco de dermatología, que tiene 2 profesionales. Él aprobó el PR antes de fusionarlo.
 - Al repetirla sobre el código refactorizado, el resultado es **peor que en el heredado**: entran
   8 citas en vez de 3 (evidencia R5 en el PR #15). La refactorización separó la comprobación y el
   guardado, y las pruebas de caracterización no lo ven porque son secuenciales.
@@ -449,3 +449,44 @@ rama de la Parte I.
 4. **G3 antes de fusionar CODEOWNERS.** GitHub solo aplica «Require review from Code Owners» con
    el `CODEOWNERS` que hay en `main`. Hasta fusionar el PR #27, G3 se apoya en la aprobación
    obligatoria, que es lo que bloquea en la E14b.
+
+### Qué hice (Parte J)
+- **Cambio de revisor:** desde el PR #27 mi revisor es `pablohoyoss`, no Irene. Le invité como
+  colaborador con permiso de escritura, porque sin él su aprobación no cuenta para el ruleset.
+  Le puse en `CODEOWNERS` y en la RACI del plan (§3).
+- **Fusiones en orden:** el plan (#15) y la corrección de seguridad (#32) se fusionaron con su
+  aprobación, uno detrás de otro (ver el bloqueo 2).
+- **Cierre del plan v0.1:**
+  - En §7, G0 a G3 pasan a «Implantado», cada uno con su check o archivo y sus evidencias.
+  - En §12, la columna v1.0.0 sale de lo que mide hoy `main`:
+    - V(G) máxima: 8.
+    - Pruebas: 73, con un 99,7 % de cobertura de `src/`.
+    - Vulnerabilidades: 0, con calificación de seguridad A.
+    - Ratio de deuda: 0,0 % (A).
+    - Contratos de arquitectura: 3 de 3.
+    - Commits con Conventional Commits: 17 de 28.
+  - `pyproject.toml` pasa a la versión 1.0.0.
+
+### Qué me bloqueó y cómo lo resolví (Parte J)
+1. **G2 en rojo en `main` justo después de fusionar los gates.** El primer análisis de `main`
+   desde el pipeline encontró un blocker, `secrets:S6698`: la URL de PostgreSQL de desarrollo,
+   con la contraseña, era el valor por defecto de `DATABASE_URL` en `api/app.py`.
+   - **Por qué ningún PR lo vio:** había entrado con la refactorización (#19), antes de que G2
+     existiera. Un PR solo analiza su propio código nuevo.
+   - **La corrección (Issue #31, PR #32):** la URL se lee solo del entorno, y sin ella la API no
+     arranca. Una prueba unitaria lo comprueba.
+   - **La pregunta del revisor:** ¿no habría que cambiar la contraseña, si sigue en el historial?
+     No hace falta. Es una credencial ficticia de desarrollo, publicada a propósito en
+     `compose.yaml` y en el workflow, y ningún entorno real la usa. El riesgo era que el código
+     la usara por defecto.
+2. **Cada fusión anula la aprobación de los demás PR abiertos.** Con «rama al día» y «aprobación
+   del último push», al fusionar un PR hay que poner al día los otros, y ese push anula su
+   aprobación.
+   - Ya me pasó con el #15: el cambio de la RACI anuló la aprobación que el revisor acababa de
+     dar.
+   - Desde entonces, aviso al revisor del orden en que aprobar, para que cada PR se apruebe una
+     sola vez.
+3. **Las líneas de código no son comparables con la línea base.** El análisis en CI cuenta solo
+   `src/` (389 líneas), porque las pruebas van aparte en `sonar.tests`. El análisis automático de
+   la Parte C contaba también las pruebas, los scripts y el Dockerfile (431 líneas). Lo dejo
+   anotado en §12.
