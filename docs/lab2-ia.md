@@ -1,6 +1,6 @@
 He leído la política de uso de IA de la asignatura.
 
-# Declaración de uso de IA · Lab N · E049
+# Declaración de uso de IA · Lab 2 · E049
 
 No he usado IA.
 
@@ -10,7 +10,7 @@ numerando las entradas (## Entrada 1, ## Entrada 2…). La entrada de ejemplo si
 Los siete campos son obligatorios; si fue solo como tutor o para la ortografía, escribid
 «no aplica» en «Código recibido» y en «Evidencia de ejecución».
 
-## Entrada 1
+Entrada 1
 
 - **Herramienta:**
 - **Prompt (literal, copiado tal cual):**
