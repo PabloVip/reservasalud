@@ -12,6 +12,7 @@ Cada cambio de este plan se hace por Pull Request, como el código.
 |---|---|---|---|
 | 0.0 | — | — | Plantilla vacía |
 | 0.1 | 2026-12-03 | Responsable de calidad de citas-api (@PabloVip) | Alcance y línea base medida (Parte C), requisitos RC-1 a RC-5, marco normativo, RACI, Definition of Done, inicio de la estrategia de pruebas, gates G0–G6, plazos de seguridad, métricas, riesgos y revisión del plan |
+| 0.1 (cierre del Lab 2) | 2026-12-13 | Responsable de calidad de citas-api (@PabloVip) | G0–G3 implantados con su evidencia (§7), columna v1.0.0 de las métricas (§12), revisor asignado @pablohoyoss (§3) |
 
 ## 1. Propósito, alcance y contexto  ·  Lab 2
 
@@ -150,10 +151,10 @@ Cada gate con sus cinco elementos (Tema 3, §3.4.2): criterio, umbral, acción, 
 
 | Gate | Criterio | Umbral | Acción | Responsable | Evidencia | Estado |
 |---|---|---|---|---|---|---|
-| **G0** · pre-commit | Estilo y formato (Ruff), secretos (Gitleaks), contratos de arquitectura (import-linter), YAML/TOML válidos, archivos > 500 KB | 0 hallazgos | **Hard**: el commit no se crea | Autor del cambio | `.pre-commit-config.yaml`; E12a, E12b | En implantación (Lab 2) |
-| **G1** · build y seguridad en cada PR | Ruff, import-linter, pytest (caracterización + unitarias), SAST (Semgrep `p/python` + `.semgrep/`), SCA (Trivy) | 0 errores de estilo o contratos; 100 % de pruebas en verde; 0 hallazgos de Semgrep con severidad ERROR; 0 CVE altas o críticas con corrección disponible | **Hard**: check obligatorio en el ruleset de `main` | Autor; el revisor no aprueba en rojo | Checks «G1 · …» de `.github/workflows/calidad.yml`; E13a, E13b, E14a | En implantación (Lab 2) |
-| **G2** · calidad del código nuevo | Quality gate «Sonar way» de SonarQube Cloud (Clean as You Code, Tema 3, §3.4.4) | Código nuevo: 0 issues nuevos, 100 % de security hotspots revisados, cobertura ≥ 80 %, duplicación ≤ 3 % | **Hard**: check obligatorio | Autor | Check «G2 · SonarQube Cloud (Sonar way)»; E13b | En implantación (Lab 2) |
-| **G3** · revisión humana | Aprobación de un code owner distinto del autor, conversaciones resueltas, rama al día | ≥ 1 aprobación de code owner sobre el último push | **Hard**: ruleset «main protegida» | Revisor asignado | `.github/CODEOWNERS`, ruleset; E2, E14b, E14c | En implantación (Lab 2) |
+| **G0** · pre-commit | Estilo y formato (Ruff), secretos (Gitleaks), contratos de arquitectura (import-linter), YAML/TOML válidos, archivos > 500 KB | 0 hallazgos | **Hard**: el commit no se crea | Autor del cambio | `.pre-commit-config.yaml` (hooks fijados por SHA); E12a (Gitleaks), E12b (import-linter) | **Implantado** (Lab 2, PR #27) |
+| **G1** · build y seguridad en cada PR | Ruff, import-linter, pytest (caracterización + unitarias), SAST (Semgrep `p/python` + `.semgrep/`), SCA (Trivy) | 0 errores de estilo o contratos; 100 % de pruebas en verde; 0 hallazgos de Semgrep con severidad ERROR; 0 CVE altas o críticas con corrección disponible | **Hard**: check obligatorio en el ruleset de `main` | Autor; el revisor no aprueba en rojo | Checks «G1 · Build, estilo, arquitectura y pruebas», «G1 · SAST (Semgrep)» y «G1 · SCA (Trivy)» de `.github/workflows/calidad.yml`, obligatorios en el ruleset; E13a (Trivy en rojo), E13b, E14a (Semgrep en rojo) | **Implantado** (Lab 2, PR #27) |
+| **G2** · calidad del código nuevo | Quality gate «Sonar way» de SonarQube Cloud (Clean as You Code, Tema 3, §3.4.4) | Código nuevo: 0 issues nuevos, 100 % de security hotspots revisados, cobertura ≥ 80 %, duplicación ≤ 3 % | **Hard**: check obligatorio | Autor | Check «G2 · SonarQube Cloud (Sonar way)», obligatorio en el ruleset; E13b, E14d (cobertura del código nuevo en rojo) | **Implantado** (Lab 2, PR #27) |
+| **G3** · revisión humana | Aprobación de un code owner distinto del autor, conversaciones resueltas, rama al día | ≥ 1 aprobación de code owner sobre el último push | **Hard**: ruleset «main protegida» | Revisor asignado | `.github/CODEOWNERS` y ruleset «main protegida» (1 aprobación de code owner, aprobaciones caducadas con cada push, aprobación del último push, conversaciones resueltas, 4 checks obligatorios con la rama al día); E2, E14b, E14c | **Implantado** (Lab 2, PR #27) |
 | **G4** · artefacto y cadena de suministro | Imagen firmada, SBOM y escaneo de la imagen antes de desplegar | 0 CVE críticas en la imagen; firma verificable | Hard | Autor / plataforma | Pipeline de despliegue (Lab 4) | Planificado |
 | **G5** · pruebas de sistema | Pruebas extremo a extremo y de mutación en un entorno de staging | Umbrales a fijar en el Lab 3 | Soft al principio, después hard | Autor | Lab 3 | Planificado |
 | **G6** · producción | Despliegue canary vigilado por los SLO | Presupuesto de error no agotado | Hard (rollback automático) | Guardia | Lab 5 | Planificado |
@@ -197,16 +198,16 @@ bypass del ruleset sin ese Issue.
 
 | Métrica | v0.9 (línea base, Parte C) | v1.0.0 (Parte J) | Fuente |
 |---|---|---|---|
-| Líneas de código | 431 | | SonarQube Cloud `ncloc` |
-| Ratio de deuda técnica · calificación | 0,7 % · A | | SonarQube Cloud `sqale_debt_ratio`, `sqale_rating` |
-| Vulnerabilidades · security hotspots · calificación de seguridad | 7 · 0 · E | | SonarQube Cloud |
-| V(G) máxima | 13 (`reservar`) | | Ruff C901 |
-| Hotspot (cambios × V(G)) del archivo principal | 240 (`servicio_citas.py`) | | `git log` + Ruff |
-| Pruebas automáticas | 1 | | pytest |
-| Cobertura | 0 % (sin pruebas en CI) | | SonarQube Cloud / pytest-cov |
-| Vulnerabilidades altas o críticas abiertas | 2 (SQLi crítica; `python-multipart` con CVE altas) | | Advisory, Trivy, Dependabot |
-| Contratos de arquitectura cumplidos | — (no había) | | import-linter |
-| Commits de `main` con Conventional Commits | 4 de 15 | | `git log` |
+| Líneas de código | 431 | 389 (solo `src/`: desde el análisis en CI, `sonar.sources=src` y las pruebas van aparte en `sonar.tests`; la línea base, con análisis automático, contaba también pruebas, scripts y Dockerfile) | SonarQube Cloud `ncloc` |
+| Ratio de deuda técnica · calificación | 0,7 % · A | 0,0 % · A (5 min de deuda / (30 × 389) ≈ 0,04 %; 1 code smell) | SonarQube Cloud `sqale_debt_ratio`, `sqale_rating` |
+| Vulnerabilidades · security hotspots · calificación de seguridad | 7 · 0 · E | 0 · 0 · A (la última, `secrets:S6698`, se corrigió en el PR #32) | SonarQube Cloud |
+| V(G) máxima | 13 (`reservar`) | 8 (`validar_solicitud`); Ruff C901 con `max-complexity = 10` en G0 y G1 | Ruff C901 |
+| Hotspot (cambios × V(G)) del archivo principal | 240 (`servicio_citas.py`) | 30 (`api/app.py`: 2 cambios × V(G) 15). Con fusión por squash, «cambios» cuenta PR, no commits | `git log` + Ruff |
+| Pruebas automáticas | 1 | 73 (41 de caracterización y 32 unitarias) | pytest |
+| Cobertura | 0 % (sin pruebas en CI) | 99,7 % de `src/` (G2, informe de pytest-cov del pipeline) | SonarQube Cloud / pytest-cov |
+| Vulnerabilidades altas o críticas abiertas | 2 (SQLi crítica; `python-multipart` con CVE altas) | 0 (SQLi corregida en el PR #17; `python-multipart` eliminada, ADR-0003; 0 alertas abiertas de Dependabot). Siguen abiertos los riesgos R4 y R5 (Issues #25 y #24) | Advisory, Trivy, Dependabot |
+| Contratos de arquitectura cumplidos | — (no había) | 3 de 3 (import-linter en G0 y G1) | import-linter |
+| Commits de `main` con Conventional Commits | 4 de 15 | 17 de 28 (los 13 del Lab 2, todos) | `git log` |
 
 ## 13. Riesgos  ·  Lab 2
 
