@@ -27,7 +27,11 @@ src = ["src", "tests"]
 extend-exclude = ["docs/evidencias"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP"]
+select = ["E", "F", "W", "I", "B", "UP", "C90"]
+
+# RC-4 del plan de ACS: ninguna función de src/ con complejidad ciclomática V(G) > 10.
+[tool.ruff.lint.mccabe]
+max-complexity = 10
 
 # --- Arquitectura como prueba (Parte H) ------------------------------------------------
 [tool.importlinter]
