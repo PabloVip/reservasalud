@@ -377,7 +377,7 @@ Todo en la rama `ci/gates-g0-g2` (PR #27, Issue #26):
   - Escribí la ADR-0003 y cerré el PR #5 de Dependabot con un comentario que la enlaza.
   - Resultado: cuatro checks en verde (E13b). SonarQube muestra el PR con el quality gate en OK.
 - **G3:**
-  - `.github/CODEOWNERS` con `@PabloVip` y `@ireneyss`.
+  - `.github/CODEOWNERS` con `@PabloVip` y `@pablohoyoss`, que pasa a ser mi revisor en lugar de Irene.
   - Endurecí la regla «main protegida»: 1 aprobación, aprobaciones caducadas con cada push nuevo,
     revisión de code owner, aprobación del último push y conversaciones resueltas.
   - Los cuatro checks son obligatorios, con la rama al día.
