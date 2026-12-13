@@ -19,3 +19,4 @@
 | E8 | Revisión de la IA tal cual (respuesta íntegra, instrucción del Paso F.2) | [E8_revision-ia.md](E8_revision-ia.md) | `1dd0b83` | Chat, no PR. Auditoría en [revision-estructural.md](../../revision-estructural.md) |
 | E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261213T175949Z.txt](E13a_20261213T175949Z.txt) | `b019cef` | [Ejecución 49143415811 (intento 2)](https://github.com/PabloVip/reservasalud/actions/runs/49143415811) · PR [#27](https://github.com/PabloVip/reservasalud/pull/27) |
 | E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261213T180225Z.txt](E13b_20261213T180225Z.txt) | `1fb9882` | [Ejecución 49144047160](https://github.com/PabloVip/reservasalud/actions/runs/49144047160) · PR [#27](https://github.com/PabloVip/reservasalud/pull/27) |
+| E12a | G0: Gitleaks bloquea un secreto | [E12a_20261213T180315Z.txt](E12a_20261213T180315Z.txt) | `1457ddf` |  |
