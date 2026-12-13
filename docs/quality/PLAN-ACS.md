@@ -92,7 +92,7 @@ muestra que falla. Cada requisito sigue GQM (Tema 3, §3.3.3): objetivo → preg
 
 R = responsable de hacerlo · A = aprueba y rinde cuentas · C = consultado · I = informado.
 
-| Actividad | Autor (responsable de calidad, @PabloVip) | Revisor asignado (code owner, @ireneyss) | Profesor (Tech Lead) |
+| Actividad | Autor (responsable de calidad, @PabloVip) | Revisor asignado (code owner, @pablohoyoss) | Profesor (Tech Lead) |
 |---|---|---|---|
 | Escribir código, pruebas y ADR | R | C | I |
 | Revisar y aprobar un PR (G3) | R (lo abre y resuelve los comentarios) | A | I |
