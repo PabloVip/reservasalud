@@ -186,3 +186,5 @@ tampoco dice nada del apilamiento de sentencias: la severidad crítica sale de m
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
+
+Prueba de fuego de G3: esta línea llega en un PR que se intenta fusionar sin aprobación.
