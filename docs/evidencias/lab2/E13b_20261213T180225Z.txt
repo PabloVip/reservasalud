@@ -1,0 +1,10 @@
+== EVIDENCIA E13b · alumno=E049 · repo=PabloVip/reservasalud · rama=ci/gates-g0-g2 · commit=1fb9882 · hora=2026-12-13T18:02:25Z
+== QUÉ DEMUESTRA: G1 y G2 en verde: cuatro checks superados
+== ORDEN: gh pr checks
+
+G1 · Build, estilo, arquitectura y pruebas	pass	30s	https://github.com/PabloVip/reservasalud/actions/runs/49144047160/job/151175419752	
+G1 · SAST (Semgrep)	pass	32s	https://github.com/PabloVip/reservasalud/actions/runs/49144047160/job/151175419435	
+G1 · SCA (Trivy)	pass	21s	https://github.com/PabloVip/reservasalud/actions/runs/49144047160/job/151175419767	
+G2 · SonarQube Cloud (Sonar way)	pass	53s	https://github.com/PabloVip/reservasalud/actions/runs/49144047160/job/151175612832	
+
+== CÓDIGO DE SALIDA: 0

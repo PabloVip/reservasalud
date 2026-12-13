@@ -1,0 +1,9 @@
+== EVIDENCIA E14b · alumno=E049 · repo=PabloVip/reservasalud · rama=test/fuego-g3-aprobacion · commit=137c85a · hora=2026-12-13T18:06:52Z
+== QUÉ DEMUESTRA: G3: la fusión sin aprobación se rechaza
+== ORDEN: gh pr merge --squash
+
+X Pull request PabloVip/reservasalud#29 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+
+== CÓDIGO DE SALIDA: 1
