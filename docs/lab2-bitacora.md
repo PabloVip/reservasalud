@@ -252,7 +252,7 @@ Reviso el repositorio de `pablohoyoss` (`pablohoyoss/reservasalud`), con Convent
 
 | PR | Etiqueta | Comentario | Respuesta |
 |---|---|---|---|
-| #10 (plan de ACS) | `question:` | [El umbral «V(G) ≤ 5 por función nueva» de G0 no se puede medir con Ruff C901, que comprueba todas las funciones del archivo: `reservar` (V(G) = 13) haría fallar G0 sin haberla tocado](https://github.com/pablohoyoss/reservasalud/pull/10#discussion_r4798248875) | Me dio la razón y lo resolvió al eliminar `servicio_citas.py` en la Parte G |
+| #10 (plan de ACS) | `question:` | [El umbral «V(G) ≤ 5 por función nueva» de G0 no se puede medir con Ruff C901, que comprueba todas las funciones del archivo: `reservar` (V(G) = 13) haría fallar G0 sin haberla tocado](https://github.com/pablohoyoss/reservasalud/pull/10#discussion_r4798248875) | Me dio la razón: excepción temporal con `per-file-ignores` hasta eliminar `servicio_citas.py` en la Parte G, y aclaró G0 y RC-3 en el plan con un commit nuevo en el PR |
 | #13 (caracterización) | `question:` | [`dia_laborable()` usa `datetime.now()`, igual que la regla de las 24 h: ¿pasarán estas pruebas a `RelojFijo`?](https://github.com/pablohoyoss/reservasalud/pull/13#issuecomment-7409540711) | No: la caracterización se queda con el reloj real y las unitarias usan `RelojFijo` |
 | #24 (gates G0–G2) | `suggestion:` | [Trivy solo analiza `requirements.txt`, pero el CI también instala `requirements-dev.txt`](https://github.com/pablohoyoss/reservasalud/pull/24#pullrequestreview-6202578436) | Lo apuntó en su Issue #26 para un PR aparte |
 
