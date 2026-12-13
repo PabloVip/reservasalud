@@ -466,6 +466,14 @@ rama de la Parte I.
     - Contratos de arquitectura: 3 de 3.
     - Commits con Conventional Commits: 17 de 28.
   - `pyproject.toml` pasa a la versión 1.0.0.
+- **Release v1.0.0** sobre `c5950fc`, con las notas generadas a partir de los 14 PR fusionados
+  (todos con título en Conventional Commits).
+  - Lleva adjunto `evidencias-lab2-E049.tar.gz` (25 archivos) y su suma SHA-256,
+    `d0373fa8d56d9cb40cd26eedb4b7116b34cdf59527ec101199f44a21a55f26be`.
+  - La E15 lo comprueba con `gh release view`. El paquete no incluye la E15, que se guarda
+    después.
+- **`INDICE.md`:** cada evidencia enlaza el PR que la añadió, la ejecución del pipeline o la
+  Release.
 
 ### Qué me bloqueó y cómo lo resolví (Parte J)
 1. **G2 en rojo en `main` justo después de fusionar los gates.** El primer análisis de `main`
