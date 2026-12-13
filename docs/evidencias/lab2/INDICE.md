@@ -17,3 +17,4 @@
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261203T165427Z.txt](E11a_20261203T165427Z.txt) | `e2827a6` |  |
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261203T165431Z.txt](E11b_20261203T165431Z.txt) | `e2827a6` |  |
 | E8 | Revisión de la IA tal cual (respuesta íntegra, instrucción del Paso F.2) | [E8_revision-ia.md](E8_revision-ia.md) | `1dd0b83` | Chat, no PR. Auditoría en [revision-estructural.md](../../revision-estructural.md) |
+| E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261213T175949Z.txt](E13a_20261213T175949Z.txt) | `b019cef` | [Ejecución 49143415811 (intento 2)](https://github.com/PabloVip/reservasalud/actions/runs/49143415811) · PR [#27](https://github.com/PabloVip/reservasalud/pull/27) |
