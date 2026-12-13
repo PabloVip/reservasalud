@@ -1,0 +1,12 @@
+== EVIDENCIA R5 · alumno=E049 · repo=PabloVip/reservasalud · rama=docs/plan-acs-v0.1 · commit=33cfdf1 · hora=2026-12-07T09:22:06Z
+== QUÉ DEMUESTRA: Condición de carrera: 10 reservas simultáneas al mismo hueco de dermatología (2 profesionales)
+== ORDEN: bash -c D=2026-12-21T12:00:00; seq 1 10 | xargs -P 10 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST localhost:18000/citas -H "content-type: application/json" -d "{\"paciente\":\"Paciente Carrera {}\",\"telefono\":\"6001110{}0\",\"especialidad\":\"dermatologia\",\"inicio\":\"$D\"}" | sort | uniq -c; echo "Citas activas por profesional en ese hueco:"; docker compose exec -T postgres psql -h 127.0.0.1 -p 15432 -U reservasalud -t -c "SELECT p.nombre, count(*) FROM citas c JOIN profesionales p ON p.id = c.profesional_id WHERE c.inicio = TIMESTAMP '2026-12-21 12:00' AND c.estado = 'activa' GROUP BY p.nombre ORDER BY p.nombre;"
+
+      8 201
+      2 409
+Citas activas por profesional en ese hueco:
+ Dr. Pablo Santos |     1
+ Dra. Elena Vidal |     7
+
+
+== CÓDIGO DE SALIDA: 0
