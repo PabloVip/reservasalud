@@ -89,3 +89,14 @@ def test_historial_incluye_el_estado(cliente):
 def test_especialidades_y_salud(cliente):
     assert len(cliente.get("/especialidades").json()) == 3
     assert cliente.get("/salud").json() == {"estado": "ok"}
+
+
+def test_sin_database_url_la_aplicacion_no_arranca(monkeypatch):
+    # La contraseña de la base de datos no puede estar en el código (SonarQube S6698):
+    # si falta la variable, se falla al arrancar en vez de usar credenciales por defecto.
+    from citas_api.api.app import dependencias_de_produccion
+
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+
+    with pytest.raises(RuntimeError, match="DATABASE_URL"):
+        dependencias_de_produccion()
